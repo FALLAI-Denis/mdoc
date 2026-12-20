@@ -1,10 +1,12 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
+import * as os from 'os';
 import { GitSource } from './source/gitSourceAdapter';
 import { docViewer } from './gui/docViewer';
 import { docProjects } from './source/projects';
 import { SourceAdapter } from './source/sourceAdapter';
+import { lsRemoteHeads } from './util/git';
 
 let sources: SourceAdapter[] = [];
 
@@ -67,7 +69,96 @@ function registerCommands(context: vscode.ExtensionContext) {
 		}),
 		// Add documentation project from git repository
 		vscode.commands.registerCommand("mdoc.add.fromGit", async () => {
-			vscode.window.showInformationMessage(vscode.l10n.t("Adding handbooks from git repositories not yet supported.\n Please clone the repository and use `Add handbook from the filesystem` command."));
+			addProjectFromGit();
 		})
 	);
+}
+
+async function addProjectFromGit() {
+	const remoteUrl = await vscode.window.showInputBox({
+		prompt: vscode.l10n.t("Enter the URL of the git repository to clone"),
+		placeHolder: "https://github.com/user/repository.git",
+		validateInput: (value) => {
+			if (!value || value.trim().length === 0) {
+				return vscode.l10n.t("A repository URL is required");
+			}
+			return undefined;
+		}
+	});
+	if (!remoteUrl) {
+		return;
+	}
+
+	// list remote branches to let the user choose one
+	let branches: string[];
+	try {
+		branches = await lsRemoteHeads(remoteUrl);
+	}
+	catch (err) {
+		vscode.window.showErrorMessage(vscode.l10n.t("Could not read branches from repository: {0}", `${err}`));
+		return;
+	}
+
+	const defaultBranch = branches.length > 0 ? branches[0] : undefined;
+	const branchPicks = branches.map(b => ({ label: b, description: b === defaultBranch ? vscode.l10n.t("default branch") : undefined }));
+	branchPicks.push({ label: vscode.l10n.t("Other branch..."), description: vscode.l10n.t("Specify a branch name manually") });
+
+	const branchPick = await vscode.window.showQuickPick(branchPicks, {
+		placeHolder: vscode.l10n.t("Choose the branch to clone")
+	});
+	if (!branchPick) {
+		return;
+	}
+
+	let branch: string | undefined;
+	if (branchPick.label === vscode.l10n.t("Other branch...")) {
+		branch = await vscode.window.showInputBox({
+			prompt: vscode.l10n.t("Enter the branch name to clone"),
+			placeHolder: "main"
+		});
+		if (!branch) {
+			return;
+		}
+	}
+	else {
+		branch = branchPick.label;
+	}
+
+	// destination folder where the repository will be cloned
+	const repoName = repoNameFromUrl(remoteUrl);
+	const defaultDest = `${os.homedir()}/.mdoc/repos/${repoName}`;
+	const destInput = await vscode.window.showInputBox({
+		prompt: vscode.l10n.t("Choose the local folder where the repository will be cloned"),
+		value: defaultDest
+	});
+	if (!destInput) {
+		return;
+	}
+	const destDir = destInput.replace(/\\/g, "/");
+
+	try {
+		await GitSource.clone(remoteUrl, destDir, branch);
+	}
+	catch (err) {
+		vscode.window.showErrorMessage(vscode.l10n.t("Could not clone repository: {0}", `${err}`));
+		return;
+	}
+
+	docProjects.addProject({ uri: vscode.Uri.file(destDir).toString() });
+	const source = new GitSource(vscode.Uri.file(destDir).toString());
+	docViewer.addProject(source);
+}
+
+function repoNameFromUrl(remoteUrl: string): string {
+	let name = remoteUrl.trim();
+	if (name.endsWith(".git")) {
+		name = name.slice(0, -4);
+	}
+	// scp-like syntax: git@host:user/repo
+	const scpMatch = name.match(/^[^@]+@[^:]+:(.+)$/);
+	if (scpMatch) {
+		name = scpMatch[1];
+	}
+	const parts = name.split(/[\/\\]/);
+	return parts[parts.length - 1] || "repository";
 }

@@ -5,6 +5,7 @@
   "mdoc.project.search.title": "Search in handbook",
   "mdoc.project.closeSearch.title": "Close search",
   "mdoc.project.remove.title": "Remove handbook",
+  "mdoc.project.switchBranch.title": "Switch branch",
   "mdoc.open.title": "Open page",
   "mdoc.openSourceFromSidebar.title": "Open page file",
   "mdoc.openIndexFromSidebar.title": "Open `index.md`",

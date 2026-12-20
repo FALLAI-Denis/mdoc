@@ -1,8 +1,9 @@
 import { EventEmitter, Uri, l10n } from "vscode";
 import { URL } from "url";
 import { promises as fs, watch as fsWatch, FSWatcher } from "fs";
-import { basename } from "path";
+import { basename, dirname } from "path";
 import { spawn } from "child_process";
+import { cloneRepo, listBranches, checkoutBranch, pull } from "../util/git";
 import { SourceAdapter, ProjectTree, TreeNode, UpdateResult } from "./sourceAdapter";
 import { Document } from "./document";
 import { MarkdownParser, ParseListener } from "../parser/mdParser";
@@ -34,6 +35,13 @@ export class GitSource implements SourceAdapter {
         }
         this.#rootUrl = new URL(uri);
         this.init();
+    }
+
+    static async clone(remoteUrl: string, destDir: string, branch?: string): Promise<GitSource> {
+        const parentDir = dirname(destDir);
+        await fs.mkdir(parentDir, { recursive: true });
+        await cloneRepo(parentDir, remoteUrl, destDir, branch);
+        return new GitSource(Uri.file(destDir).toString());
     }
 
     dispose() {
@@ -91,6 +99,10 @@ export class GitSource implements SourceAdapter {
 
     #indexWatch: FSWatcher | undefined;
     private init() {
+        if (!this.path) {
+            // repository not yet cloned locally; nothing to watch
+            return;
+        }
         // update projectTree
         this.projectTree = this.loadProjectTree();
 
@@ -200,36 +212,33 @@ export class GitSource implements SourceAdapter {
         }
     }
 
-    update() {
-        // todo: generalize git process spawning with promise interface, and use that here, see the one in getRemoteUrl as a base
-        return new Promise<UpdateResult>((resolve, reject) => {
-            const gitProcess = spawn("git pull", {
-                shell: true,
-                cwd: this.path,
-                stdio: [undefined, undefined, 'pipe'] // stderr will be read
-            });
-            let errorMessage = "";
-            gitProcess.stderr.on('data', (chunk) => {
-                errorMessage += chunk.toString();
-            });
-            gitProcess.on('exit', (exitCode, signal) => {
-                if (signal !== null) { // process was terminated
-                    resolve({ ok: false, errorMessage: l10n.t('pull was terminated by signal {0}', `${signal}`) });
-                }
-                else {
-                    if (exitCode === 0) { // normal run
-                        resolve({ ok: true });
-                    }
-                    else {
-                        resolve({ ok: false, errorMessage: errorMessage });
-                    }
-                }
-            });
-            gitProcess.on('error', (err) => {
-                resolve({ ok: false, errorMessage: `${err.message}` });
-            });
+    async update(): Promise<UpdateResult> {
+        if (!this.path) {
+            return { ok: false, errorMessage: l10n.t('repository not yet cloned locally') };
+        }
+        try {
+            await pull(this.path);
+            return { ok: true };
+        }
+        catch (err) {
+            const message = err instanceof Error ? err.message : String(err);
+            return { ok: false, errorMessage: message };
+        }
+    }
 
-        });
+    async switchBranch(branch: string): Promise<void> {
+        if (!this.path) {
+            throw new Error(l10n.t('repository not yet cloned locally'));
+        }
+        await checkoutBranch(this.path, branch);
+        this.reloadProjectTree();
+    }
+
+    async getBranches(): Promise<string[]> {
+        if (!this.path) {
+            return [];
+        }
+        return listBranches(this.path);
     }
 
     async getRemoteUrl(): Promise<string> {

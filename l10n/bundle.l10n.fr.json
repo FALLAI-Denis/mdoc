@@ -27,5 +27,20 @@
   "no result": "aucun résultat",
   "1 result": "1 résultat",
   "{0} results": "{0} résultats",
-  "Open search": "Ouvrir la recherche"
+  "Open search": "Ouvrir la recherche",
+  "Enter the URL of the git repository to clone": "Entrez l'URL du dépôt git à cloner",
+  "A repository URL is required": "Une URL de dépôt est requise",
+  "Could not read branches from repository: {0}": "Impossible de lire les branches du dépôt : {0}",
+  "default branch": "Branche par défaut",
+  "Other branch...": "Autre branche...",
+  "Specify a branch name manually": "Spécifiez un nom de branche manuellement",
+  "Choose the branch to clone": "Choisir la branche à cloner",
+  "Enter the branch name to clone": "Entrez le nom de la branche à cloner",
+  "Choose the local folder where the repository will be cloned": "Choisir le dossier local où cloner le dépôt",
+  "Could not clone repository: {0}": "Impossible de cloner le dépôt : {0}",
+  "repository not yet cloned locally": "Le dépôt n'a pas encore été cloné localement",
+  "Could not list branches: {0}": "Impossible de lister les branches : {0}",
+  "No branches found": "Aucune branche trouvée",
+  "Choose the branch to switch to": "Choisir la branche sur laquelle basculer",
+  "Could not switch branch: {0}": "Impossible de changer de branche : {0}"
 }

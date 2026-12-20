@@ -5,6 +5,7 @@
   "mdoc.project.search.title": "Rechercher dans le manuel",
   "mdoc.project.closeSearch.title": "Fermer la recherche",
   "mdoc.project.remove.title": "Retirer le manuel",
+  "mdoc.project.switchBranch.title": "Changer de branche",
   "mdoc.open.title": "Ouvrir la page",
   "mdoc.openSourceFromSidebar.title": "Ouvrir le fichier de la page",
   "mdoc.openIndexFromSidebar.title": "Ouvrir `index.md`",

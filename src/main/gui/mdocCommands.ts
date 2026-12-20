@@ -3,6 +3,7 @@
 import * as vscode from 'vscode';
 import { DocViewer, Node } from "./docViewer";
 import { SourceAdapter } from '../source/sourceAdapter';
+import { GitSource } from '../source/gitSourceAdapter';
 
 export function registerMdocCommands(context: vscode.ExtensionContext, docViewer: DocViewer) {
     context.subscriptions.push(
@@ -19,6 +20,37 @@ export function registerMdocCommands(context: vscode.ExtensionContext, docViewer
             const source = node.source;
             if (source) {
                 openDocumentSource(source, "index.md");
+            }
+        }),
+        // Switch the git branch of a documentation project
+        vscode.commands.registerCommand("mdoc.project.switchBranch", async (node: Node) => {
+            const source = node.project?.source;
+            if (!(source instanceof GitSource)) {
+                return;
+            }
+            let branches: string[];
+            try {
+                branches = await source.getBranches();
+            }
+            catch (err) {
+                vscode.window.showErrorMessage(vscode.l10n.t("Could not list branches: {0}", `${err}`));
+                return;
+            }
+            if (branches.length === 0) {
+                vscode.window.showInformationMessage(vscode.l10n.t("No branches found"));
+                return;
+            }
+            const branchPick = await vscode.window.showQuickPick(branches.map(b => ({ label: b })), {
+                placeHolder: vscode.l10n.t("Choose the branch to switch to")
+            });
+            if (!branchPick) {
+                return;
+            }
+            try {
+                await source.switchBranch(branchPick.label);
+            }
+            catch (err) {
+                vscode.window.showErrorMessage(vscode.l10n.t("Could not switch branch: {0}", `${err}`));
             }
         })
     );

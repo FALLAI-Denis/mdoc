@@ -1,0 +1,15 @@
+{
+  "mdoc.add.fromFilesystem.title": "Adicionar manual do sistema de arquivos",
+  "mdoc.add.fromGit.title": "Adicionar manual do repositório Git",
+  "mdoc.project.update.title": "Atualizar manual",
+  "mdoc.project.search.title": "Pesquisar no manual",
+  "mdoc.project.closeSearch.title": "Fechar pesquisa",
+  "mdoc.project.remove.title": "Remover manual",
+  "mdoc.project.switchBranch.title": "Alternar branch",
+  "mdoc.open.title": "Abrir página",
+  "mdoc.openSourceFromSidebar.title": "Abrir arquivo da página",
+  "mdoc.openIndexFromSidebar.title": "Abrir `index.md`",
+  "mdoc.activitybar.title": "Documentações",
+  "mdoc.view.mdoc.name": "Manuais",
+  "mdoc.view.mdocProjects.content": "Nenhum manual adicionado.\n[Adicionar manual do sistema de arquivos](command:mdoc.add.fromFilesystem)"
+}
