@@ -43,8 +43,6 @@
   "No branches found": "Nenhum branch encontrado",
   "Choose the branch to switch to": "Escolha o branch para mudar",
   "Could not switch branch: {0}": "Não foi possível mudar o branch: {0}",
-  "SSH": "SSH",
-  "HTTPS": "HTTPS",
   "SSH protocol (proposed by default)": "Protocolo SSH (proposto por padrão)",
   "HTTPS protocol": "Protocolo HTTPS",
   "Choose the protocol to clone": "Escolha o protocolo para clonar",

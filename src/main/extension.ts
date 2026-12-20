@@ -81,8 +81,8 @@ async function addProjectFromGit() {
 
 	// choose protocol (SSH proposed by default)
 	const protocolPick = await vscode.window.showQuickPick([
-		{ label: vscode.l10n.t("SSH"), description: vscode.l10n.t("SSH protocol (proposed by default)"), alwaysShow: true },
-		{ label: vscode.l10n.t("HTTPS"), description: vscode.l10n.t("HTTPS protocol") }
+		{ label: "SSH", description: vscode.l10n.t("SSH protocol (proposed by default)"), alwaysShow: true },
+		{ label: "HTTPS", description: vscode.l10n.t("HTTPS protocol") }
 	], {
 		placeHolder: vscode.l10n.t("Choose the protocol to clone")
 	});
