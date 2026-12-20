@@ -11,5 +11,7 @@
   "mdoc.openIndexFromSidebar.title": "Open `index.md`",
   "mdoc.activitybar.title": "Documentations",
   "mdoc.view.mdoc.name": "Handbooks",
-  "mdoc.view.mdocProjects.content": "No handbook added.\n[Add handbook from the filesystem](command:mdoc.add.fromFilesystem)"
+  "mdoc.view.mdocProjects.content": "No handbook added.\n[Add handbook from the filesystem](command:mdoc.add.fromFilesystem)",
+  "mdoc.git.serverUrl.description": "URL of the git server (host only, e.g. github.com)",
+  "mdoc.git.defaultRepoPath.description": "Default repository path relative to the git server URL (e.g. user/repository.git)"
 }

@@ -42,5 +42,12 @@
   "Could not list branches: {0}": "Impossible de lister les branches : {0}",
   "No branches found": "Aucune branche trouvée",
   "Choose the branch to switch to": "Choisir la branche sur laquelle basculer",
-  "Could not switch branch: {0}": "Impossible de changer de branche : {0}"
+  "Could not switch branch: {0}": "Impossible de changer de branche : {0}",
+  "SSH": "SSH",
+  "HTTPS": "HTTPS",
+  "SSH protocol (proposed by default)": "Protocole SSH (proposé par défaut)",
+  "HTTPS protocol": "Protocole HTTPS",
+  "Choose the protocol to clone": "Choisir le protocole de clonage",
+  "Enter the repository path on the git server": "Entrez le chemin du dépôt sur le serveur git",
+  "A repository path is required": "Un chemin de dépôt est requis"
 }

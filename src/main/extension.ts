@@ -75,19 +75,40 @@ function registerCommands(context: vscode.ExtensionContext) {
 }
 
 async function addProjectFromGit() {
-	const remoteUrl = await vscode.window.showInputBox({
-		prompt: vscode.l10n.t("Enter the URL of the git repository to clone"),
-		placeHolder: "https://github.com/user/repository.git",
+	const gitConfig = vscode.workspace.getConfiguration("mdoc.git");
+	const serverUrl = gitConfig.get<string>("serverUrl", "");
+	const defaultRepoPath = gitConfig.get<string>("defaultRepoPath", "");
+
+	// choose protocol (SSH proposed by default)
+	const protocolPick = await vscode.window.showQuickPick([
+		{ label: vscode.l10n.t("SSH"), description: vscode.l10n.t("SSH protocol (proposed by default)"), alwaysShow: true },
+		{ label: vscode.l10n.t("HTTPS"), description: vscode.l10n.t("HTTPS protocol") }
+	], {
+		placeHolder: vscode.l10n.t("Choose the protocol to clone")
+	});
+	if (!protocolPick) {
+		return;
+	}
+	const protocol: "ssh" | "https" = protocolPick.label === vscode.l10n.t("SSH") ? "ssh" : "https";
+
+	// repository path, default from settings
+	const repoPathInput = await vscode.window.showInputBox({
+		prompt: vscode.l10n.t("Enter the repository path on the git server"),
+		placeHolder: defaultRepoPath || "user/repository.git",
+		value: defaultRepoPath,
 		validateInput: (value) => {
 			if (!value || value.trim().length === 0) {
-				return vscode.l10n.t("A repository URL is required");
+				return vscode.l10n.t("A repository path is required");
 			}
 			return undefined;
 		}
 	});
-	if (!remoteUrl) {
+	if (!repoPathInput) {
 		return;
 	}
+	const repoPath = repoPathInput.trim();
+
+	const remoteUrl = buildRemoteUrl(serverUrl, repoPath, protocol);
 
 	// list remote branches to let the user choose one
 	let branches: string[];
@@ -147,6 +168,28 @@ async function addProjectFromGit() {
 	docProjects.addProject({ uri: vscode.Uri.file(destDir).toString() });
 	const source = new GitSource(vscode.Uri.file(destDir).toString());
 	docViewer.addProject(source);
+}
+
+function buildRemoteUrl(serverUrl: string, repoPath: string, protocol: "ssh" | "https"): string {
+	let host = serverUrl.trim();
+	if (host.startsWith("https://")) {
+		host = host.slice("https://".length);
+	}
+	else if (host.startsWith("http://")) {
+		host = host.slice("http://".length);
+	}
+	else if (host.startsWith("ssh://")) {
+		host = host.slice("ssh://".length);
+	}
+	else if (host.startsWith("git@")) {
+		host = host.slice("git@".length);
+	}
+	host = host.replace(/\/+$/, "");
+
+	if (protocol === "ssh") {
+		return `git@${host}:${repoPath}`;
+	}
+	return `https://${host}/${repoPath}`;
 }
 
 function repoNameFromUrl(remoteUrl: string): string {

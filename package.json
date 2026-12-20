@@ -177,7 +177,24 @@
 				"key": "Ctrl+F1",
 				"command": "mdoc.open"
 			}
-		]
+		],
+		"configuration": {
+			"title": "mdoc",
+			"properties": {
+				"mdoc.git.serverUrl": {
+					"type": "string",
+					"default": "",
+					"description": "%mdoc.git.serverUrl.description%",
+					"scope": "resource"
+				},
+				"mdoc.git.defaultRepoPath": {
+					"type": "string",
+					"default": "",
+					"description": "%mdoc.git.defaultRepoPath.description%",
+					"scope": "resource"
+				}
+			}
+		}
 	},
 	"scripts": {
 		"check-types": "tsc --noEmit",

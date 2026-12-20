@@ -42,5 +42,12 @@
   "Could not list branches: {0}": "Could not list branches: {0}",
   "No branches found": "No branches found",
   "Choose the branch to switch to": "Choose the branch to switch to",
-  "Could not switch branch: {0}": "Could not switch branch: {0}"
+  "Could not switch branch: {0}": "Could not switch branch: {0}",
+  "SSH": "SSH",
+  "HTTPS": "HTTPS",
+  "SSH protocol (proposed by default)": "SSH protocol (proposed by default)",
+  "HTTPS protocol": "HTTPS protocol",
+  "Choose the protocol to clone": "Choose the protocol to clone",
+  "Enter the repository path on the git server": "Enter the repository path on the git server",
+  "A repository path is required": "A repository path is required"
 }
