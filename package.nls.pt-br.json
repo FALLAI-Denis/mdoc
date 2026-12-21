@@ -12,6 +12,5 @@
   "mdoc.activitybar.title": "Documentações",
   "mdoc.view.mdoc.name": "Manuais",
   "mdoc.view.mdocProjects.content": "Nenhum manual adicionado.\n[Adicionar manual do sistema de arquivos](command:mdoc.add.fromFilesystem)",
-  "mdoc.git.serverUrl.description": "URL do servidor Git (apenas o host, por exemplo github.com)",
-  "mdoc.git.defaultRepoPath.description": "Caminho padrão do repositório relativo à URL do servidor Git (por exemplo user/repository.git)"
+  "mdoc.git.serverUrl.description": "Início da URL do repositório (protocolo + servidor, por exemplo https://github.com) usado para pré-preencher o campo de entrada da URL de clonagem"
 }

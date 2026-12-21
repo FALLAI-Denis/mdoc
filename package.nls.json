@@ -12,6 +12,5 @@
   "mdoc.activitybar.title": "Documentations",
   "mdoc.view.mdoc.name": "Handbooks",
   "mdoc.view.mdocProjects.content": "No handbook added.\n[Add handbook from the filesystem](command:mdoc.add.fromFilesystem)",
-  "mdoc.git.serverUrl.description": "URL of the git server (host only, e.g. github.com)",
-  "mdoc.git.defaultRepoPath.description": "Default repository path relative to the git server URL (e.g. user/repository.git)"
+  "mdoc.git.serverUrl.description": "Beginning of the repository URL (protocol + server, e.g. https://github.com) used to pre-fill the clone URL input"
 }

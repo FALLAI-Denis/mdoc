@@ -47,5 +47,6 @@
   "HTTPS protocol": "HTTPS protocol",
   "Choose the protocol to clone": "Choose the protocol to clone",
   "Enter the repository path on the git server": "Enter the repository path on the git server",
-  "A repository path is required": "A repository path is required"
+  "A repository path is required": "A repository path is required",
+  "Provide the URL of the Git repository": "Provide the URL of the Git repository"
 }

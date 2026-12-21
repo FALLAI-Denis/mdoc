@@ -6,7 +6,6 @@ import { GitSource } from './source/gitSourceAdapter';
 import { docViewer } from './gui/docViewer';
 import { docProjects } from './source/projects';
 import { SourceAdapter } from './source/sourceAdapter';
-import { lsRemoteHeads } from './util/git';
 
 let sources: SourceAdapter[] = [];
 
@@ -75,121 +74,49 @@ function registerCommands(context: vscode.ExtensionContext) {
 }
 
 async function addProjectFromGit() {
-	const gitConfig = vscode.workspace.getConfiguration("mdoc.git");
-	const serverUrl = gitConfig.get<string>("serverUrl", "");
-	const defaultRepoPath = gitConfig.get<string>("defaultRepoPath", "");
+    const gitConfig = vscode.workspace.getConfiguration("mdoc.git");
+    const serverUrl = gitConfig.get<string>("serverUrl", "");
 
-	// choose protocol (SSH proposed by default)
-	const protocolPick = await vscode.window.showQuickPick([
-		{ label: "SSH", description: vscode.l10n.t("SSH protocol (proposed by default)"), alwaysShow: true },
-		{ label: "HTTPS", description: vscode.l10n.t("HTTPS protocol") }
-	], {
-		placeHolder: vscode.l10n.t("Choose the protocol to clone")
-	});
-	if (!protocolPick) {
-		return;
-	}
-	const protocol: "ssh" | "https" = protocolPick.label === vscode.l10n.t("SSH") ? "ssh" : "https";
+    // single input for the full remote URL, pre-filled with protocol + server from settings
+    const remoteUrlInput = await vscode.window.showInputBox({
+        prompt: vscode.l10n.t("Enter the URL of the git repository to clone"),
+        placeHolder: vscode.l10n.t("Provide the URL of the Git repository"),
+        value: serverUrl,
+        validateInput: (value) => {
+            if (!value || value.trim().length === 0) {
+                return vscode.l10n.t("A repository URL is required");
+            }
+            return undefined;
+        }
+    });
+    if (!remoteUrlInput) {
+        return;
+    }
+    const remoteUrl = remoteUrlInput.trim();
 
-	// repository path, default from settings
-	const repoPathInput = await vscode.window.showInputBox({
-		prompt: vscode.l10n.t("Enter the repository path on the git server"),
-		placeHolder: defaultRepoPath || "user/repository.git",
-		value: defaultRepoPath,
-		validateInput: (value) => {
-			if (!value || value.trim().length === 0) {
-				return vscode.l10n.t("A repository path is required");
-			}
-			return undefined;
-		}
-	});
-	if (!repoPathInput) {
-		return;
-	}
-	const repoPath = repoPathInput.trim();
+    // destination folder where the repository will be cloned
+    const repoName = repoNameFromUrl(remoteUrl);
+    const defaultDest = `${os.homedir()}/.mdoc/repos/${repoName}`;
+    const destInput = await vscode.window.showInputBox({
+        prompt: vscode.l10n.t("Choose the local folder where the repository will be cloned"),
+        value: defaultDest
+    });
+    if (!destInput) {
+        return;
+    }
+    const destDir = destInput.replace(/\\/g, "/");
 
-	const remoteUrl = buildRemoteUrl(serverUrl, repoPath, protocol);
+    try {
+        await GitSource.clone(remoteUrl, destDir);
+    }
+    catch (err) {
+        vscode.window.showErrorMessage(vscode.l10n.t("Could not clone repository: {0}", `${err}`));
+        return;
+    }
 
-	// list remote branches to let the user choose one
-	let branches: string[];
-	try {
-		branches = await lsRemoteHeads(remoteUrl);
-	}
-	catch (err) {
-		vscode.window.showErrorMessage(vscode.l10n.t("Could not read branches from repository: {0}", `${err}`));
-		return;
-	}
-
-	const defaultBranch = branches.length > 0 ? branches[0] : undefined;
-	const branchPicks = branches.map(b => ({ label: b, description: b === defaultBranch ? vscode.l10n.t("default branch") : undefined }));
-	branchPicks.push({ label: vscode.l10n.t("Other branch..."), description: vscode.l10n.t("Specify a branch name manually") });
-
-	const branchPick = await vscode.window.showQuickPick(branchPicks, {
-		placeHolder: vscode.l10n.t("Choose the branch to clone")
-	});
-	if (!branchPick) {
-		return;
-	}
-
-	let branch: string | undefined;
-	if (branchPick.label === vscode.l10n.t("Other branch...")) {
-		branch = await vscode.window.showInputBox({
-			prompt: vscode.l10n.t("Enter the branch name to clone"),
-			placeHolder: "main"
-		});
-		if (!branch) {
-			return;
-		}
-	}
-	else {
-		branch = branchPick.label;
-	}
-
-	// destination folder where the repository will be cloned
-	const repoName = repoNameFromUrl(remoteUrl);
-	const defaultDest = `${os.homedir()}/.mdoc/repos/${repoName}`;
-	const destInput = await vscode.window.showInputBox({
-		prompt: vscode.l10n.t("Choose the local folder where the repository will be cloned"),
-		value: defaultDest
-	});
-	if (!destInput) {
-		return;
-	}
-	const destDir = destInput.replace(/\\/g, "/");
-
-	try {
-		await GitSource.clone(remoteUrl, destDir, branch);
-	}
-	catch (err) {
-		vscode.window.showErrorMessage(vscode.l10n.t("Could not clone repository: {0}", `${err}`));
-		return;
-	}
-
-	docProjects.addProject({ uri: vscode.Uri.file(destDir).toString() });
-	const source = new GitSource(vscode.Uri.file(destDir).toString());
-	docViewer.addProject(source);
-}
-
-function buildRemoteUrl(serverUrl: string, repoPath: string, protocol: "ssh" | "https"): string {
-	let host = serverUrl.trim();
-	if (host.startsWith("https://")) {
-		host = host.slice("https://".length);
-	}
-	else if (host.startsWith("http://")) {
-		host = host.slice("http://".length);
-	}
-	else if (host.startsWith("ssh://")) {
-		host = host.slice("ssh://".length);
-	}
-	else if (host.startsWith("git@")) {
-		host = host.slice("git@".length);
-	}
-	host = host.replace(/\/+$/, "");
-
-	if (protocol === "ssh") {
-		return `git@${host}:${repoPath}`;
-	}
-	return `https://${host}/${repoPath}`;
+    docProjects.addProject({ uri: vscode.Uri.file(destDir).toString() });
+    const source = new GitSource(vscode.Uri.file(destDir).toString());
+    docViewer.addProject(source);
 }
 
 function repoNameFromUrl(remoteUrl: string): string {
