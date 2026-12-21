@@ -26,12 +26,12 @@ export class GitSource implements SourceAdapter {
         this.#uri = uri;
         const location = Uri.parse(uri);
         // location may be a hard disk location, also .git url to the repository
-        // in case of repo url, the extension will manage the repository on the hard drive
+        // in case of repo URL, the extension will manage the repository on the hard drive
         if (location.scheme === "file") {
             this.path = location.fsPath.replace(/\\/g, "/"); // normalize path to use forward slashes
         } else {
             this.remoteUrl = uri;
-            // todo: should clone repo if not already cloned (check project folder). folder name or path, should be generated based on remote url host and path
+            // todo: should clone repo if not already cloned (check project folder). folder name or path, should be generated based on remote URL host and path
         }
         this.#rootUrl = new URL(uri);
         this.init();

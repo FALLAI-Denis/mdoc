@@ -6,7 +6,7 @@ Powered by [lunr](https://lunrjs.com/)
 
 #### Term presence
 * **`foo bar`** - either `foo` or `bar`
-* **`+foo bar`** - `foo` must be present. `bar` optional
+* **`+foo bar`** - `foo` must be present, `bar` optional
 * **`foo -bar`** - `foo` optional `bar` shouldn't be present
 
 #### Fuzzy matches

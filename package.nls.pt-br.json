@@ -1,6 +1,6 @@
 {
   "mdoc.add.fromFilesystem.title": "Adicionar manual do sistema de arquivos",
-  "mdoc.add.fromGit.title": "Adicionar manual do repositório Git",
+  "mdoc.add.fromGit.title": "Adicionar manual do repositório git",
   "mdoc.project.update.title": "Atualizar manual",
   "mdoc.project.search.title": "Pesquisar no manual",
   "mdoc.project.closeSearch.title": "Fechar pesquisa",
@@ -11,6 +11,6 @@
   "mdoc.openIndexFromSidebar.title": "Abrir `index.md`",
   "mdoc.activitybar.title": "Documentações",
   "mdoc.view.mdoc.name": "Manuais",
-  "mdoc.view.mdocProjects.content": "Nenhum manual adicionado.\n[Adicionar manual do sistema de arquivos](command:mdoc.add.fromFilesystem)",
+  "mdoc.view.mdocProjects.content": "Nenhum manual adicionado.\n[Adicionar manual do repositório git](command:mdoc.add.fromGit)\n[Adicionar manual do sistema de arquivos](command:mdoc.add.fromFilesystem)",
   "mdoc.git.serverUrl.description": "Início da URL do repositório (protocolo + servidor, por exemplo https://github.com) usado para pré-preencher o campo de entrada da URL de clonagem"
 }

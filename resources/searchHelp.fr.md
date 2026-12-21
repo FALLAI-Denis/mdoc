@@ -6,7 +6,7 @@ Supporté par [lunr](https://lunrjs.com/)
 
 #### Présence du terme
 * **`foo bar`** - soit `foo` ou `bar`
-* **`+foo bar`** - `foo` doit être présent. `bar` facultatif
+* **`+foo bar`** - `foo` doit être présent, `bar` facultatif
 * **`foo -bar`** - `foo` facultatif `bar` ne doit pas être présent
 
 #### Correspondances approximatives

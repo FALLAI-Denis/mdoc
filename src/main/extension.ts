@@ -80,7 +80,7 @@ async function addProjectFromGit() {
     // single input for the full remote URL, pre-filled with protocol + server from settings
     const remoteUrlInput = await vscode.window.showInputBox({
         prompt: vscode.l10n.t("Enter the URL of the git repository to clone"),
-        placeHolder: vscode.l10n.t("Provide the URL of the Git repository"),
+        placeHolder: vscode.l10n.t("Provide the URL of the git repository"),
         value: serverUrl,
         validateInput: (value) => {
             if (!value || value.trim().length === 0) {

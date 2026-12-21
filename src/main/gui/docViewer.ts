@@ -275,7 +275,7 @@ export class DocViewer implements vscode.Disposable {
             const srcIndex = token.attrIndex('src');
             let src = token?.attrs?.[srcIndex][1].toString();
             if (src) {
-                // resolve src relative to document's full URL
+                // resolve src relative to document's full url
                 try {
                     const resolvedUrl = new URL(src, document.url);
                     src = resolvedUrl.toString();
@@ -407,7 +407,7 @@ export class DocViewer implements vscode.Disposable {
             }
             docPathHtml = path.reverse().join(`<span class="url-separator">/</span>`);
             if (document.source) {
-                docPathHtml += `<button id="copy-url" class="copy button">${vscode.l10n.t("copy url")}</button>`;
+                docPathHtml += `<button id="copy-url" class="copy button">${vscode.l10n.t("copy URL")}</button>`;
             }
             else {
                 // document is coming from an external url, decide how to implement copy
@@ -515,7 +515,7 @@ export class DocViewer implements vscode.Disposable {
             // todo: should register message handlers in a dictionary (object) and call that here instead of if else
             if (message.command === "openLink" && this.#current) {
 
-                /// Builds an url with the given scheme (like 'http'), scheme and path are always separated by "///"
+                /// Builds an URL with the given scheme (like 'http'), scheme and path are always separated by "///"
                 /// The URLs are Unix filelike, meaning that path also begins with "/" as the root directory
                 /// This ensures pathname will yield the correct path for the URL (otherwise first part will be the authority)
                 const fileUrlWithScheme = (scheme: string, path: string) => uri.joinPath(`${scheme}:///`, path);
@@ -523,7 +523,7 @@ export class DocViewer implements vscode.Disposable {
                 const base = /^[a-z][a-z\d.+-]+:/i.test(this.#current.uri) ? this.#current.uri : fileUrlWithScheme("mdoc", this.#current.uri); // if current has no scheme, we add one, otherwise URL parse fails
                 // this will resolve relative links correctly, and will also work for absolute links (http, https)
                 const docUrl = new URL(message.href, base);
-                // the final url is the path part for mdoc urls, otherwise the whole thing (for http, https ex.)
+                // the final URL is the path part for mdoc urls, otherwise the whole thing (for http, https ex.)
                 const url = docUrl.protocol === "mdoc:" ? docUrl.pathname : docUrl.toString();
 
                 this.openDocument(this.#current.source, url, message.title);

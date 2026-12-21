@@ -11,6 +11,6 @@
   "mdoc.openIndexFromSidebar.title": "Open `index.md`",
   "mdoc.activitybar.title": "Documentations",
   "mdoc.view.mdoc.name": "Handbooks",
-  "mdoc.view.mdocProjects.content": "No handbook added.\n[Add handbook from the filesystem](command:mdoc.add.fromFilesystem)",
+  "mdoc.view.mdocProjects.content": "No handbook added.\n[Add handbook from git repository](command:mdoc.add.fromGit)\n[Add handbook from the filesystem](command:mdoc.add.fromFilesystem)",
   "mdoc.git.serverUrl.description": "Beginning of the repository URL (protocol + server, e.g. https://github.com) used to pre-fill the clone URL input"
 }

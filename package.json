@@ -48,21 +48,21 @@
 				"title": "%mdoc.add.fromFilesystem.title%",
 				"category": "mdoc"
 			},
-		{
-			"command": "mdoc.add.fromGit",
-			"title": "%mdoc.add.fromGit.title%",
-			"category": "mdoc"
-		},
-		{
-			"command": "mdoc.project.update",
-			"title": "%mdoc.project.update.title%",
-			"icon": "$(sync)"
-		},
-		{
-			"command": "mdoc.project.switchBranch",
-			"title": "%mdoc.project.switchBranch.title%",
-			"icon": "$(git-branch)"
-		},
+			{
+				"command": "mdoc.add.fromGit",
+				"title": "%mdoc.add.fromGit.title%",
+				"category": "mdoc"
+			},
+			{
+				"command": "mdoc.project.update",
+				"title": "%mdoc.project.update.title%",
+				"icon": "$(sync)"
+			},
+			{
+				"command": "mdoc.project.switchBranch",
+				"title": "%mdoc.project.switchBranch.title%",
+				"icon": "$(git-branch)"
+			},
 			{
 				"command": "mdoc.project.search",
 				"title": "%mdoc.project.search.title%",
@@ -93,16 +93,16 @@
 		],
 		"menus": {
 			"view/item/context": [
-			{
-				"command": "mdoc.project.update",
-				"when": "view == mdocProjects && viewItem == project",
-				"group": "inline"
-			},
-			{
-				"command": "mdoc.project.switchBranch",
-				"when": "view == mdocProjects && viewItem == project",
-				"group": "inline"
-			},
+				{
+					"command": "mdoc.project.update",
+					"when": "view == mdocProjects && viewItem == project",
+					"group": "inline"
+				},
+				{
+					"command": "mdoc.project.switchBranch",
+					"when": "view == mdocProjects && viewItem == project",
+					"group": "inline"
+				},
 				{
 					"command": "mdoc.project.search",
 					"when": "view == mdocProjects && viewItem == project",
